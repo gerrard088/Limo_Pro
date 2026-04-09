@@ -1,0 +1,55 @@
+/detect_line:
+  ros__parameters:
+    # what kind of debug image you want to get?
+    # if you set 0 : you will get warped BEV,
+    # if you set 1 : you will get full BEV mask,
+    # if you set 2 : you will get original + BEV + mask sliding window debug
+    debug_image_num: 2
+
+    # yellow lane threshold in HLS
+    lane_h_h: 60
+    lane_h_l: 0
+    lane_l_h: 220
+    lane_l_l: 80
+    lane_s_h: 255
+    lane_s_l: 60
+
+    # white lane threshold in HLS
+    white_h_h: 180
+    white_h_l: 0
+    white_l_h: 255
+    white_l_l: 170
+    white_s_h: 120
+    white_s_l: 0
+
+    # set the reference distance of the lane
+    # higher number the closer to lane
+    reference_distance: 320
+
+    # Legacy ROI params, no longer used in full-BEV mode
+    roi_x_h: 320
+    roi_x_l: 0
+    roi_y_h: 480
+    roi_y_l: 260
+
+    # Sliding window parameters
+    nwindows: 10
+    window_margin: 35
+    minpix: 20
+    histogram_threshold: 1000
+
+    # Fixed initial x positions for left / right lane seeds in full BEV
+    initial_left_x: 160
+    initial_right_x: 480
+
+    # Bird's-eye-view source polygon on original image
+    bev_src_top_y: 330
+    bev_src_bottom_y: 470
+    bev_src_top_left_x: 160
+    bev_src_top_right_x: 480
+    bev_src_bottom_left_x: 10
+    bev_src_bottom_right_x: 630
+    bev_base_width: 640
+    bev_base_height: 480
+
+    use_sim_time: false
